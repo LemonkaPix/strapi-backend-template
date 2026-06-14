@@ -1,61 +1,96 @@
-# 🚀 Getting started with Strapi
+# Strapi Application
 
-Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.
+A Headless CMS application built with [Strapi v5](https://strapi.io) and PostgreSQL.
 
-### `develop`
+## Prerequisites
 
-Start your Strapi application with autoReload enabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-develop)
+Before you begin, ensure you have the following installed:
+- [Node.js](https://nodejs.org/) (v20.0.0 or higher)
+- [npm](https://www.npmjs.com/) (v6.0.0 or higher)
+- [Docker](https://www.docker.com/) and Docker Compose (if you want to run the application in a containerized environment)
 
-```
-npm run develop
-# or
-yarn develop
-```
+## Getting Started
 
-### `start`
+### 1. Environment Setup
 
-Start your Strapi application with autoReload disabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-start)
+First, create your environment variables file. Copy the provided `.env.example` to `.env`:
 
-```
-npm run start
-# or
-yarn start
+```bash
+cp .env.example .env
 ```
 
-### `build`
+Make sure to review and update the variables in `.env` if necessary (e.g., database credentials or secrets).
 
-Build your admin panel. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-build)
+### 2. Running the Project
 
-```
-npm run build
-# or
-yarn build
-```
+You can run this project either via Docker (recommended for a quick start with the database) or locally using Node.js.
 
-## ⚙️ Deployment
+#### Option A: Running with Docker (Recommended)
 
-Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
+To start the Strapi application along with a PostgreSQL database using Docker, simply run:
 
-```
-yarn strapi deploy
+```bash
+docker compose up --build -d
 ```
 
-## 📚 Learn more
+This will build the image and start both the `strapi` and `strapiDB` containers in the background. Your Strapi API will be accessible at `http://localhost:1337`.
 
-- [Resource center](https://strapi.io/resource-center) - Strapi resource center.
-- [Strapi documentation](https://docs.strapi.io) - Official Strapi documentation.
-- [Strapi tutorials](https://strapi.io/tutorials) - List of tutorials made by the core team and the community.
-- [Strapi blog](https://strapi.io/blog) - Official Strapi blog containing articles made by the Strapi team and the community.
-- [Changelog](https://strapi.io/changelog) - Find out about the Strapi product updates, new features and general improvements.
+To stop the containers:
+```bash
+docker compose down
+```
 
-Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/strapi). Your feedback and contributions are welcome!
+#### Option B: Running Locally
 
-## ✨ Community
+If you prefer to run the application directly on your machine (you will need a PostgreSQL instance running):
 
-- [Discord](https://discord.strapi.io) - Come chat with the Strapi community including the core team.
-- [Forum](https://forum.strapi.io/) - Place to discuss, ask questions and find answers, show your Strapi project and get feedback or just talk with other Community members.
-- [Awesome Strapi](https://github.com/strapi/awesome-strapi) - A curated list of awesome things related to Strapi.
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
----
+2. **Start the development server:**
+   ```bash
+   npm run develop
+   ```
+   This will start the Strapi application with auto-reload enabled. The admin panel is available at `http://localhost:1337/admin`.
 
-<sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+## Useful Endpoints
+
+Once the application is running, you can access the following services:
+
+- **REST API:** [http://localhost:1337/api](http://localhost:1337/api) - The base URL for your content API.
+- **Admin Panel:** [http://localhost:1337/admin](http://localhost:1337/admin) - The dashboard to manage your content, users, and configure the application.
+- **Swagger Documentation:** [http://localhost:1337/documentation](http://localhost:1337/documentation) - Interactive API documentation (Swagger/OpenAPI) provided by the Strapi documentation plugin.
+
+## Available Scripts
+
+In the project directory, you can run:
+
+### `npm run develop`
+Starts your Strapi application in development mode with auto-reload enabled. Recommended for local development.
+
+### `npm run start`
+Starts your Strapi application with auto-reload disabled. Recommended for production.
+
+### `npm run build`
+Builds your admin panel. This is required before running `npm run start` if you have made changes to the admin panel UI.
+
+### `npm run console`
+Starts the interactive Strapi console.
+
+## Project Structure
+
+- `config/` - Contains the server, database, and admin configurations.
+- `src/` - The main directory for the Strapi application logic (APIs, components, plugins, etc.).
+- `public/` - Publicly accessible files (like uploads).
+- `database/` - Contains database migrations and seeds.
+- `docker-compose.yml` - Docker configuration for the application and database.
+- `Dockerfile` - Instructions for building the Strapi Docker image.
+
+## Built With
+
+- **Strapi** (v5.47.1)
+- **PostgreSQL**
+- **Node.js**
+- **Docker**
